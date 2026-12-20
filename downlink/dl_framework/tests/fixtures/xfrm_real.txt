@@ -1,0 +1,129 @@
+===== 2026-10-18 12:00:00 +0900 =====
+src 192.168.101.2 dst 172.22.0.21
+	proto esp spi 0x0000303a(12346) reqid 12346(0x0000303a) mode transport
+	replay-window 0 seq 0x00000000 flag  (0x00000000)
+	auth-trunc hmac(sha1) 0x00112233445566778899aabbccddeeff00112233 (160 bits) 96
+	enc ecb(cipher_null) 
+	anti-replay context: seq 0x0, oseq 0x0, bitmap 0x00000000
+	sel src 192.168.101.2/32 dst 172.22.0.21/32 sport 50000 dport 6100 
+	lifetime config:
+	  limit: soft (INF)(bytes), hard (INF)(bytes)
+	  limit: soft (INF)(packets), hard (INF)(packets)
+	  expire add: soft 0(sec), hard 0(sec)
+	  expire use: soft 0(sec), hard 0(sec)
+	lifetime current:
+	  0(bytes), 0(packets)
+	  add 2026-10-18 12:00:00 use 2026-10-18 12:00:00
+	stats:
+	  replay-window 0 replay 0 failed 0
+src 172.22.0.21 dst 192.168.101.2
+	proto esp spi 0x00000457(1111) reqid 1111(0x00000457) mode transport
+	replay-window 0 seq 0x00000000 flag  (0x00000000)
+	auth-trunc hmac(sha1) 0x00112233445566778899aabbccddeeff00112233 (160 bits) 96
+	enc ecb(cipher_null) 
+	anti-replay context: seq 0x0, oseq 0x0, bitmap 0x00000000
+	sel src 172.22.0.21/32 dst 192.168.101.2/32 sport 6100 dport 50000 
+	lifetime config:
+	  limit: soft (INF)(bytes), hard (INF)(bytes)
+	  limit: soft (INF)(packets), hard (INF)(packets)
+	  expire add: soft 0(sec), hard 0(sec)
+	  expire use: soft 0(sec), hard 0(sec)
+	lifetime current:
+	  0(bytes), 0(packets)
+	  add 2026-10-18 12:00:00 use 2026-10-18 12:00:00
+	stats:
+	  replay-window 0 replay 0 failed 0
+src 192.168.101.2/32 dst 172.22.0.21/32 sport 50000 dport 6100 
+	dir in priority 0 ptype main 
+	tmpl src 0.0.0.0 dst 0.0.0.0
+		proto esp spi 0x0000303a reqid 12346 mode transport
+src 172.22.0.21/32 dst 192.168.101.2/32 sport 6100 dport 50000 
+	dir out priority 0 ptype main 
+	tmpl src 0.0.0.0 dst 0.0.0.0
+		proto esp spi 0x00000457 reqid 1111 mode transport
+===== 2026-10-18 12:00:01 +0900 =====
+src 192.168.101.2 dst 172.22.0.21
+	proto esp spi 0x0000303a(12346) reqid 12346(0x0000303a) mode transport
+	replay-window 0 seq 0x00000000 flag  (0x00000000)
+	auth-trunc hmac(sha1) 0x00112233445566778899aabbccddeeff00112233 (160 bits) 96
+	enc ecb(cipher_null) 
+	anti-replay context: seq 0x0, oseq 0x0, bitmap 0x00000000
+	sel src 192.168.101.2/32 dst 172.22.0.21/32 sport 50000 dport 6100 
+	lifetime config:
+	  limit: soft (INF)(bytes), hard (INF)(bytes)
+	  limit: soft (INF)(packets), hard (INF)(packets)
+	  expire add: soft 0(sec), hard 0(sec)
+	  expire use: soft 0(sec), hard 0(sec)
+	lifetime current:
+	  1100(bytes), 1(packets)
+	  add 2026-10-18 12:00:00 use 2026-10-18 12:00:01
+	stats:
+	  replay-window 0 replay 0 failed 0
+src 172.22.0.21 dst 192.168.101.2
+	proto esp spi 0x00000457(1111) reqid 1111(0x00000457) mode transport
+	replay-window 0 seq 0x00000000 flag  (0x00000000)
+	auth-trunc hmac(sha1) 0x00112233445566778899aabbccddeeff00112233 (160 bits) 96
+	enc ecb(cipher_null) 
+	anti-replay context: seq 0x0, oseq 0x0, bitmap 0x00000000
+	sel src 172.22.0.21/32 dst 192.168.101.2/32 sport 6100 dport 50000 
+	lifetime config:
+	  limit: soft (INF)(bytes), hard (INF)(bytes)
+	  limit: soft (INF)(packets), hard (INF)(packets)
+	  expire add: soft 0(sec), hard 0(sec)
+	  expire use: soft 0(sec), hard 0(sec)
+	lifetime current:
+	  550(bytes), 1(packets)
+	  add 2026-10-18 12:00:00 use 2026-10-18 12:00:01
+	stats:
+	  replay-window 0 replay 0 failed 0
+src 192.168.101.2/32 dst 172.22.0.21/32 sport 50000 dport 6100 
+	dir in priority 0 ptype main 
+	tmpl src 0.0.0.0 dst 0.0.0.0
+		proto esp spi 0x0000303a reqid 12346 mode transport
+src 172.22.0.21/32 dst 192.168.101.2/32 sport 6100 dport 50000 
+	dir out priority 0 ptype main 
+	tmpl src 0.0.0.0 dst 0.0.0.0
+		proto esp spi 0x00000457 reqid 1111 mode transport
+===== 2026-10-18 12:00:02 +0900 =====
+src 192.168.101.2 dst 172.22.0.21
+	proto esp spi 0x0000303a(12346) reqid 12346(0x0000303a) mode transport
+	replay-window 0 seq 0x00000000 flag  (0x00000000)
+	auth-trunc hmac(sha1) 0x00112233445566778899aabbccddeeff00112233 (160 bits) 96
+	enc ecb(cipher_null) 
+	anti-replay context: seq 0x0, oseq 0x0, bitmap 0x00000000
+	sel src 192.168.101.2/32 dst 172.22.0.21/32 sport 50000 dport 6100 
+	lifetime config:
+	  limit: soft (INF)(bytes), hard (INF)(bytes)
+	  limit: soft (INF)(packets), hard (INF)(packets)
+	  expire add: soft 0(sec), hard 0(sec)
+	  expire use: soft 0(sec), hard 0(sec)
+	lifetime current:
+	  2300(bytes), 2(packets)
+	  add 2026-10-18 12:00:00 use 2026-10-18 12:00:02
+	stats:
+	  replay-window 0 replay 0 failed 0
+src 172.22.0.21 dst 192.168.101.2
+	proto esp spi 0x00000457(1111) reqid 1111(0x00000457) mode transport
+	replay-window 0 seq 0x00000000 flag  (0x00000000)
+	auth-trunc hmac(sha1) 0x00112233445566778899aabbccddeeff00112233 (160 bits) 96
+	enc ecb(cipher_null) 
+	anti-replay context: seq 0x0, oseq 0x0, bitmap 0x00000000
+	sel src 172.22.0.21/32 dst 192.168.101.2/32 sport 6100 dport 50000 
+	lifetime config:
+	  limit: soft (INF)(bytes), hard (INF)(bytes)
+	  limit: soft (INF)(packets), hard (INF)(packets)
+	  expire add: soft 0(sec), hard 0(sec)
+	  expire use: soft 0(sec), hard 0(sec)
+	lifetime current:
+	  1150(bytes), 2(packets)
+	  add 2026-10-18 12:00:00 use 2026-10-18 12:00:02
+	stats:
+	  replay-window 0 replay 0 failed 0
+src 192.168.101.2/32 dst 172.22.0.21/32 sport 50000 dport 6100 
+	dir in priority 0 ptype main 
+	tmpl src 0.0.0.0 dst 0.0.0.0
+		proto esp spi 0x0000303a reqid 12346 mode transport
+src 172.22.0.21/32 dst 192.168.101.2/32 sport 6100 dport 50000 
+	dir out priority 0 ptype main 
+	tmpl src 0.0.0.0 dst 0.0.0.0
+		proto esp spi 0x00000457 reqid 1111 mode transport

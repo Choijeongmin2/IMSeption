@@ -1,0 +1,5 @@
+id: U1-no-secagree
+pcscf: first
+stop_after: first
+first:
+  ops: [{op: del, header: Require}, {op: del, header: Proxy-Require}]

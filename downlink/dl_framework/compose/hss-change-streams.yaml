@@ -1,0 +1,6 @@
+services:
+  mongo:
+    command: ["mongod", "--bind_ip", "0.0.0.0", "--replSet", "rs0"]
+  hss:
+    environment:
+      IMSEPTION_ENABLE_HSS_CHANGE_STREAMS: "1"

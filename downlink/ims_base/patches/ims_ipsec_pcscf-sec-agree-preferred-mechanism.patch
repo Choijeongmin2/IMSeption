@@ -1,0 +1,159 @@
+IMSeption: ims_ipsec_pcscf selects the Security-Client mechanism that matches
+ipsec_preferred_ealg / ipsec_preferred_alg.
+
+parse_sec_agree() parses the comma-separated mechanisms as one flat parameter
+list. With both preferences set it cleared the match flags after every
+parameter, so no mechanism ever matched and the last alg and last ealg in the
+header were used whatever was preferred. With only ealg preferred it stopped
+in the middle of the next mechanism and could mix values from two mechanisms.
+
+Each mechanism is now judged when it ends; the first one matching every
+configured preference is kept, otherwise the last one (as before). A mechanism
+without ealg uses "null" (TS 33.203 Annex H). SEC_COPY_STR_PARAM frees the
+value it replaces.
+
+--- a/src/modules/ims_ipsec_pcscf/sec_agree.c
++++ b/src/modules/ims_ipsec_pcscf/sec_agree.c
+@@ -70,6 +70,9 @@
+ }
+ 
+ #define SEC_COPY_STR_PARAM(DST, SRC) \
++	if(DST.s) {                      \
++		shm_free(DST.s);             \
++	}                                \
+ 	DST.s = shm_malloc(SRC.len);     \
+ 	if(DST.s == NULL) {              \
+ 		return -1;                   \
+@@ -78,8 +81,8 @@
+ 	DST.len = SRC.len;
+ 
+ 
+-static int process_sec_agree_param(
+-		str name, str value, ipsec_t *ret, char *alg_found, char *ealg_found)
++static int process_sec_agree_param(str name, str value, ipsec_t *ret,
++		char *alg_found, char *ealg_found, char *ealg_seen)
+ {
+ 	trim_whitespaces(&name);
+ 	trim_whitespaces(&value);
+@@ -96,6 +99,7 @@
+ 		SEC_COPY_STR_PARAM(ret->mod, value);
+ 	} else if(strncasecmp(name.s, "ealg", name.len) == 0) {
+ 		SEC_COPY_STR_PARAM(ret->r_ealg, value);
++		*ealg_seen = 1;
+ 
+ 		if(ipsec_preferred_ealg.len && STR_EQ(value, ipsec_preferred_ealg)) {
+ 			*ealg_found = 1;
+@@ -129,6 +133,16 @@
+  * @return 1 if all required parameters are present:
+  *         0 if any of the above checks fail.
+  */
++/**
++ * @brief A mechanism without an ealg parameter uses no encryption (TS 33.203 Annex H).
++ */
++static int set_null_ealg(ipsec_t *ret)
++{
++	str null_ealg = str_init("null");
++	SEC_COPY_STR_PARAM(ret->r_ealg, null_ealg);
++	return 0;
++}
++
+ static int is_ue_ipsec_params_selected(ipsec_t *params)
+ {
+ 	if(params->spi_uc == 0 || params->spi_us == 0 || params->port_uc == 0
+@@ -198,8 +212,15 @@
+ 	body.s = body.s + i + 1;
+ 	body.len = body.len - i - 1;
+ 
++	/* Each comma-separated mechanism is parsed on its own and judged when it
++	 * ends. The first mechanism whose ealg and alg both satisfy the configured
++	 * preferences is kept; with no preference or no match, the last mechanism
++	 * is kept as before. (Upstream cleared the match flags after every
++	 * parameter, so with both preferences set no mechanism ever matched and
++	 * the last alg and ealg in the header were used, whatever was preferred.) */
+ 	char preferred_alg_found = 0;
+ 	char preferred_ealg_found = 0;
++	char ealg_seen = 0;
+ 
+ 	// get the rest of the parameters
+ 	i = 0;
+@@ -207,6 +228,7 @@
+ 		//look for end of buffer or parameter separator
+ 		if(i == body.len || body.s[i] == ';' || body.s[i] == ','
+ 				|| body.s[i] == ' ') {
++			char mechanism_end = (i == body.len || body.s[i] == ',');
+ 			if(name.len) {
+ 				// if(name.len) => a param name is parsed
+ 				// and now i points to the end of its value
+@@ -221,50 +243,37 @@
+ 			i = 0;
+ 
+ 			if(name.len && value.len) {
+-				if(ipsec_preferred_alg.len && ipsec_preferred_ealg.len) {
+-					if(preferred_alg_found && preferred_ealg_found
+-							&& is_ue_ipsec_params_selected(
+-									params->data.ipsec)) {
+-						break;
+-					}
+-					preferred_alg_found = 0;
+-					preferred_ealg_found = 0;
+-				}
+-				if(ipsec_preferred_alg.len && !ipsec_preferred_ealg.len) {
+-					if(preferred_alg_found
+-							&& is_ue_ipsec_params_selected(
+-									params->data.ipsec)) {
+-						break;
+-					}
+-					preferred_alg_found = 0;
+-				}
+-				if(!ipsec_preferred_alg.len && ipsec_preferred_ealg.len) {
+-					if(preferred_ealg_found
+-							&& is_ue_ipsec_params_selected(
+-									params->data.ipsec)) {
+-						break;
+-					}
+-					preferred_ealg_found = 0;
+-				}
+-
+-				char alg_found = 0;
+-				char ealg_found = 0;
+ 				if(process_sec_agree_param(name, value, params->data.ipsec,
+-						   &alg_found, &ealg_found)) {
++						   &preferred_alg_found, &preferred_ealg_found,
++						   &ealg_seen)) {
+ 					goto cleanup;
+ 				}
+-				if(alg_found) {
+-					preferred_alg_found = 1;
+-				}
+-				if(ealg_found) {
+-					preferred_ealg_found = 1;
+-				}
+ 			}
+ 			//else - something's wrong. Ignore!
+ 
+ 			//processing is done - reset
+ 			name.len = 0;
+ 			value.len = 0;
++
++			if(mechanism_end) {
++				if(!ealg_seen) {
++					if(set_null_ealg(params->data.ipsec)) {
++						goto cleanup;
++					}
++					str null_ealg = str_init("null");
++					preferred_ealg_found = ipsec_preferred_ealg.len
++										   && STR_EQ(null_ealg, ipsec_preferred_ealg);
++				}
++				if((ipsec_preferred_alg.len || ipsec_preferred_ealg.len)
++						&& (!ipsec_preferred_alg.len || preferred_alg_found)
++						&& (!ipsec_preferred_ealg.len || preferred_ealg_found)
++						&& is_ue_ipsec_params_selected(params->data.ipsec)) {
++					break;
++				}
++				preferred_alg_found = 0;
++				preferred_ealg_found = 0;
++				ealg_seen = 0;
++			}
+ 		}
+ 		//look for param=value separator
+ 		else if(body.s[i] == '=') {

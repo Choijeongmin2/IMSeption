@@ -1,0 +1,5 @@
+id: UV3
+pcscf: first
+stop_after: first
+# Subscriber B (a second SIM you own) stays outside the repository: run with --vars <file> giving impi and impu.
+vars: {impi: null, impu: null}

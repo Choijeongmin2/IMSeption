@@ -1,0 +1,4 @@
+id: UV4-b
+pcscf: first
+second:
+  transport: {esp: false, dst: protected}

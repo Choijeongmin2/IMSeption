@@ -1,0 +1,34 @@
+--- a/src/smf/context.c	2026-12-11 16:22:59.097029929 +0900
++++ b/src/smf/context.c	2026-12-11 16:22:59.110381433 +0900
+@@ -2782,23 +2782,16 @@
+ 
+     up2cp_far->apply_action = OGS_PFCP_APPLY_ACTION_FORW;
+ 
+-#if 0
+-    /*
+-     * MODIFIED the PDI matching for UP2CP
+-     * to not distinguish the QoS Flow Identifier.
+-     *
+-     * When omitted, the UPF was also adjusted to not compare the QFI.
++    /*
++     * Backport of upstream Open5GS (main): keep QFI matching of the
++     * UP2CP PDR disabled, but let the CP2UP PDR (Router Advertisement) use
++     * the default QoS flow's QER, so the UPF adds the DL PDU Session
++     * Container with the QFI on N3 (TS 29.281 5.2.2.7). Without it a gNB
++     * that requires the container (srsRAN Project) drops the RA and an
++     * IPv6 PDU session never gets its prefix. EPC has no QFI: unchanged.
+      */
+-    if (qos_flow->qer && qos_flow->qfi) {
+-        /* To match the PDI of UP2CP_PDR(from ff02::2/128 to assigned)
+-         * Router-Solicitation has QFI in the Extended Header */
+-        up2cp_pdr->qfi = qos_flow->qfi;
+-
+-        /* When UPF sends router advertisement to gNB,
+-         * it includes QFI in extension header */
++    if (qos_flow->qer && qos_flow->qfi)
+         ogs_pfcp_pdr_associate_qer(cp2up_pdr, qos_flow->qer);
+-    }
+-#endif
+ }
+ 
+ void smf_sess_delete_cp_up_data_forwarding(smf_sess_t *sess)

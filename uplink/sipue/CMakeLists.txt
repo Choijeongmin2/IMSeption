@@ -1,0 +1,5 @@
+# SIP-over-srsUE helpers built against srsUE (see docs/requirements.md section 4.2)
+if(HAVE_PCSC)
+  add_executable(ims_aka ims_aka.cc)
+  target_link_libraries(ims_aka srsue_upper srsran_phy srsran_common srslog)
+endif(HAVE_PCSC)

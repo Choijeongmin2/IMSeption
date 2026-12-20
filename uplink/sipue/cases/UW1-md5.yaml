@@ -1,0 +1,6 @@
+id: UW1-md5
+pcscf: first
+first:
+  ops:
+    - {op: regex, pattern: '^(Security-Client: )',
+       value: '\g<1>ipsec-3gpp;prot=esp;mod=trans;spi-c=${spi_c};spi-s=${spi_s};port-c=${port_c};port-s=${port_s};alg=hmac-md5-96;ealg=aes-cbc, '}

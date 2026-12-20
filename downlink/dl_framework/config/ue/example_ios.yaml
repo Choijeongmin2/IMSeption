@@ -1,0 +1,17 @@
+name: example_ios
+vendor: apple
+platform: ios
+udid: ''
+reset_default: cancel_location
+sanity_reset: airplane_prompt
+recovery_registration: after_failure
+backoff_markers:
+  - 'choosing actual wait time in range \[240'
+  - 'Not clearing throttling on interface change'
+reboot_on_backoff: false
+profile:
+  source: device         # device (bundled paper baseline) | file | none
+  # path: <extracted IPSW of this iPhone containing Carrier Bundles/iPhone>   (source: file)
+  check: warn
+log_markers: []
+notes: Example device configuration

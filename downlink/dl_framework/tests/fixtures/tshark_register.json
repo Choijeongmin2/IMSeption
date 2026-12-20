@@ -1,0 +1,141 @@
+[
+  {
+    "_index": "packets-2026-10-18",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame": {
+          "frame.encap_type": "7",
+          "frame.time": "2026-10-18T13:36:08.000000000Z",
+          "frame.time_utc": "2026-10-18T13:36:08.000000000Z",
+          "frame.time_epoch": "2026-10-18T13:36:08.000000000Z",
+          "frame.offset_shift": "0.000000000",
+          "frame.time_relative": "0.000000000",
+          "frame.number": "1",
+          "frame.len": "466",
+          "frame.cap_len": "466",
+          "frame.marked": "0",
+          "frame.ignored": "0",
+          "frame.protocols": "raw:ip:udp:sip",
+          "frame.encoding": "0"
+        },
+        "raw": "Raw packet data",
+        "ip": {
+          "ip.version": "4",
+          "ip.hdr_len": "20",
+          "ip.dsfield": "0x00",
+          "ip.dsfield_tree": {
+            "ip.dsfield.dscp": "0",
+            "ip.dsfield.ecn": "0"
+          },
+          "ip.len": "466",
+          "ip.id": "0x0001",
+          "ip.flags": "0x02",
+          "ip.flags_tree": {
+            "ip.flags.rb": "0",
+            "ip.flags.df": "1",
+            "ip.flags.mf": "0"
+          },
+          "ip.frag_offset": "0",
+          "ip.ttl": "64",
+          "ip.proto": "17",
+          "ip.checksum": "0xedc5",
+          "ip.checksum.status": "2",
+          "ip.src": "192.168.101.2",
+          "ip.addr": "192.168.101.2",
+          "ip.src_host": "192.168.101.2",
+          "ip.host": "192.168.101.2",
+          "ip.dst": "192.168.101.1",
+          "ip.addr": "192.168.101.1",
+          "ip.dst_host": "192.168.101.1",
+          "ip.host": "192.168.101.1",
+          "ip.stream": "0"
+        },
+        "udp": {
+          "udp.srcport": "5062",
+          "udp.dstport": "5060",
+          "udp.port": "5062",
+          "udp.port": "5060",
+          "udp.length": "446",
+          "udp.checksum": "0x5e40",
+          "udp.checksum.status": "2",
+          "udp.stream": "0",
+          "udp.stream.pnum": "1",
+          "Timestamps": {
+            "udp.time_relative": "0.000000000",
+            "udp.time_delta": "0.000000000"
+          },
+          "udp.payload": "52:45:47:49:53:54:45:52:20:73:69:70:3a:69:6d:73:2e:65:78:61:6d:70:6c:65:20:53:49:50:2f:32:2e:30:0d:0a:56:69:61:3a:20:53:49:50:2f:32:2e:30:2f:55:44:50:20:31:39:32:2e:31:36:38:2e:31:30:31:2e:32:3a:35:30:36:32:3b:62:72:61:6e:63:68:3d:7a:39:68:47:34:62:4b:61:62:63:3b:72:70:6f:72:74:0d:0a:46:72:6f:6d:3a:20:3c:73:69:70:3a:34:35:30:30:38:30:30:30:30:30:31:32:33:34:35:40:69:6d:73:2e:65:78:61:6d:70:6c:65:3e:3b:74:61:67:3d:61:62:63:0d:0a:54:6f:3a:20:3c:73:69:70:3a:34:35:30:30:38:30:30:30:30:30:31:32:33:34:35:40:69:6d:73:2e:65:78:61:6d:70:6c:65:3e:0d:0a:43:61:6c:6c:2d:49:44:3a:20:66:69:78:74:75:72:65:2d:63:61:6c:6c:0d:0a:43:53:65:71:3a:20:31:20:52:45:47:49:53:54:45:52:0d:0a:43:6f:6e:74:61:63:74:3a:20:3c:73:69:70:3a:34:35:30:30:38:30:30:30:30:30:31:32:33:34:35:40:31:39:32:2e:31:36:38:2e:31:30:31:2e:32:3a:35:30:36:32:3e:3b:2b:73:69:70:2e:69:6e:73:74:61:6e:63:65:3d:22:3c:75:72:6e:3a:67:73:6d:61:3a:69:6d:65:69:3a:31:3e:22:0d:0a:53:65:63:75:72:69:74:79:2d:43:6c:69:65:6e:74:3a:20:69:70:73:65:63:2d:33:67:70:70:3b:20:65:61:6c:67:3d:61:65:73:2d:63:62:63:3b:20:61:6c:67:3d:68:6d:61:63:2d:73:68:61:2d:31:2d:39:36:3b:20:70:6f:72:74:2d:63:3d:35:30:36:32:3b:20:70:6f:72:74:2d:73:3d:35:30:36:33:0d:0a:52:65:71:75:69:72:65:3a:20:73:65:63:2d:61:67:72:65:65:0d:0a:43:6f:6e:74:65:6e:74:2d:4c:65:6e:67:74:68:3a:20:30:0d:0a:0d:0a"
+        },
+        "sip": {
+          "sip.Request-Line": "REGISTER sip:ims.example SIP/2.0",
+          "sip.Request-Line_tree": {
+            "sip.Method": "REGISTER",
+            "sip.r-uri": "sip:ims.example",
+            "sip.r-uri_tree": {
+              "sip.r-uri.host": "ims.example"
+            },
+            "sip.resend": "0"
+          },
+          "sip.msg_hdr": "Via: SIP/2.0/UDP 192.168.101.2:5062;branch=z9hG4bKabc;rport\r\nFrom: <sip:450080000012345@ims.example>;tag=abc\r\nTo: <sip:450080000012345@ims.example>\r\nCall-ID: fixture-call\r\nCSeq: 1 REGISTER\r\nContact: <sip:450080000012345@192.168.101.2:5062>;+sip.instance=\"<urn:gsma:imei:1>\"\r\nSecurity-Client: ipsec-3gpp; ealg=aes-cbc; alg=hmac-sha-1-96; port-c=5062; port-s=5063\r\nRequire: sec-agree\r\nContent-Length: 0\r\n\r\n",
+          "sip.msg_hdr_tree": {
+            "sip.Via": "SIP/2.0/UDP 192.168.101.2:5062;branch=z9hG4bKabc;rport",
+            "sip.Via_tree": {
+              "sip.Via.transport": "UDP",
+              "sip.Via.sent-by.address": "192.168.101.2",
+              "sip.Via.sent-by.port": "5062",
+              "sip.Via.branch": "z9hG4bKabc",
+              "sip.Via.rport": "rport"
+            },
+            "sip.From": "<sip:450080000012345@ims.example>;tag=abc",
+            "sip.From_tree": {
+              "sip.from.addr": "sip:450080000012345@ims.example",
+              "sip.from.addr_tree": {
+                "sip.from.user": "450080000012345",
+                "sip.from.host": "ims.example"
+              },
+              "sip.from.tag": "abc",
+              "sip.tag": "abc"
+            },
+            "sip.To": "<sip:450080000012345@ims.example>",
+            "sip.To_tree": {
+              "sip.to.addr": "sip:450080000012345@ims.example",
+              "sip.to.addr_tree": {
+                "sip.to.user": "450080000012345",
+                "sip.to.host": "ims.example"
+              }
+            },
+            "sip.Call-ID": "fixture-call",
+            "sip.call_id_generated": "fixture-call",
+            "sip.CSeq": "1 REGISTER",
+            "sip.CSeq_tree": {
+              "sip.CSeq.seq": "1",
+              "sip.CSeq.method": "REGISTER"
+            },
+            "sip.Contact": "<sip:450080000012345@192.168.101.2:5062>;+sip.instance=\"<urn:gsma:imei:1>\"",
+            "sip.Contact_tree": {
+              "sip.contact.uri": "sip:450080000012345@192.168.101.2:5062",
+              "sip.contact.uri_tree": {
+                "sip.contact.user": "450080000012345",
+                "sip.contact.host": "192.168.101.2",
+                "sip.contact.port": "5062"
+              },
+              "sip.contact.parameter": "+sip.instance=\"<urn:gsma:imei:1>\"\r\n"
+            },
+            "sip.Security-Client": "ipsec-3gpp; ealg=aes-cbc; alg=hmac-sha-1-96; port-c=5062; port-s=5063",
+            "sip.Security-Client_tree": {
+              "sip.sec_mechanism": "ipsec-3gpp",
+              "sip.sec_mechanism.ealg": "aes-cbc",
+              "sip.sec_mechanism.alg": "hmac-sha-1-96",
+              "sip.sec_mechanism.port_c": "5062",
+              "sip.sec_mechanism.port_s": "5063"
+            },
+            "sip.Require": "sec-agree",
+            "sip.Content-Length": "0"
+          }
+        },
+        "_ws.lua.fake": ""
+      }
+    }
+  }
+]

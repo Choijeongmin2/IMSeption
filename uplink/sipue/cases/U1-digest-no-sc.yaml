@@ -1,0 +1,10 @@
+id: U1-digest-no-sc
+pcscf: first
+stop_after: first
+first:
+  ops:
+    - {op: param, header: Authorization, name: algorithm, value: "MD5"}
+    - {op: del, header: Security-Client}
+    - {op: del, header: Require}
+    - {op: del, header: Proxy-Require}
+    - {op: set, header: Supported, value: "path"}

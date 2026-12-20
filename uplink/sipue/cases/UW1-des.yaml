@@ -1,0 +1,6 @@
+id: UW1-des
+pcscf: first
+first:
+  ops:
+    - {op: regex, pattern: '^(Security-Client: )',
+       value: '\g<1>ipsec-3gpp;prot=esp;mod=trans;spi-c=${spi_c};spi-s=${spi_s};port-c=${port_c};port-s=${port_s};alg=hmac-sha-1-96;ealg=des-ede3-cbc, '}

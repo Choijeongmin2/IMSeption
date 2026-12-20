@@ -1,0 +1,14 @@
+SIP/2.0 401 Unauthorized - Challenging the UE
+Via: SIP/2.0/UDP 192.168.101.2:5060;rport=5060;received=192.168.101.2;branch=z9hG4bK1234
+From: <sip:450080000012345@ims.mnc008.mcc450.3gppnetwork.org>;tag=abc
+To: <sip:450080000012345@ims.mnc008.mcc450.3gppnetwork.org>;tag=def
+Call-ID: callid-1@192.168.101.2
+CSeq: 1 REGISTER
+Require: sec-agree
+Proxy-Require: sec-agree
+Path: <sip:term@pcscf.ims.mnc008.mcc450.3gppnetwork.org;lr>
+Server: Kamailio S-CSCF
+Content-Length: 0
+Security-Server: ipsec-3gpp;q=0.1;prot=esp;mod=trans;spi-c=12345;spi-s=12346;port-c=5100;port-s=6100;alg=hmac-sha-1-96;ealg=null
+WWW-Authenticate: Digest realm="ims.mnc008.mcc450.3gppnetwork.org", nonce="q83vASNFZ4mrze8BI0VniQAA/+5mZ4mrze8BI0VniQ==", algorithm=MD5, qop="auth,auth-int"
+

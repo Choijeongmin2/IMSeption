@@ -1,0 +1,6 @@
+id: U1-no-sc
+pcscf: first
+stop_after: first
+first:
+  ops: [{op: del, header: Security-Client}]
+# A 401 without Security-Server is not a completed registration: completing one that way is what UV2 tests.

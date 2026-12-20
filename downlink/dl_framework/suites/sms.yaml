@@ -1,0 +1,73 @@
+suite: sms
+cases:
+- id: sms_downlink_default_port
+  flow:
+  - send_message:
+      from: '5060'
+      to: '5060'
+      protected: false
+      body: 'IMSeption DV2: Plaintext SMS on default port 5060 accepted despite active IPsec SA'
+- id: normal_regi_sms_5060_to_port-c
+  flow:
+  - send_message:
+      from: '5060'
+      to: port-c
+      protected: false
+      body: 'IMSeption DV3: Plaintext SMS from 5060 to protected port-c accepted without ESP'
+- id: normal_regi_sms_portc_to_port-c
+  flow:
+  - send_message:
+      from: port-c
+      to: port-c
+      protected: false
+      body: 'IMSeption DV3: Plaintext SMS from port-c to protected port-c accepted without ESP'
+- id: normal_regi_sms_5060_to_port-s
+  flow:
+  - send_message:
+      from: '5060'
+      to: port-s
+      protected: false
+      body: 'IMSeption DV3: Plaintext SMS from 5060 to protected port-s accepted without ESP'
+- id: normal_regi_sms_portc_to_port-s
+  flow:
+  - send_message:
+      from: port-c
+      to: port-s
+      protected: false
+      body: 'IMSeption DV3: Plaintext SMS from port-c to protected port-s accepted without ESP'
+- id: 200_before_401_sms
+  flow:
+  - skip_challenge_reply_200
+  - send_message:
+      from: '5060'
+      to: '5060'
+      protected: false
+      body: 'IMSeption DV1: SMS after 200 OK without 401: IMS-AKA bypassed'
+- id: 401_MD5_sms
+  headers:
+  - param:
+      hf: WWW-Authenticate
+      name: algorithm
+      value: MD5
+  flow:
+  - send_message:
+      from: '5060'
+      to: '5060'
+      protected: false
+      body: 'IMSeption DV4: SMS after Digest MD5 challenge: registered without IMS-AKA or IPsec'
+- id: invalid_ealg_alg_sms
+  headers:
+  - param:
+      hf: Security-Server
+      name: ealg
+      value: invalid-ealg
+  - param:
+      hf: Security-Server
+      name: alg
+      value: invalid-alg
+  flow:
+  - send_message:
+      from: '5060'
+      to: '5060'
+      protected: false
+      body: 'IMSeption DV5: SMS after invalid Security-Server algorithms: unprotected registration'

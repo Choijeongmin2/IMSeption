@@ -1,0 +1,4 @@
+id: U2-no-sc
+pcscf: first
+second:
+  ops: [{op: del, header: Security-Client}]

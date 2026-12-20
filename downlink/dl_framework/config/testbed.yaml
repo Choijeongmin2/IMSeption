@@ -1,0 +1,21 @@
+repo_root: ../..
+# LTE profile (--rat lte, the default): Open5GS EPC + Kamailio IMS (VoLTE) + srsRAN 4G eNB on the USRP B210.
+# The 5G SA profile (--rat sa) is config/testbed_sa.yaml.
+core_compose: volte-deploy.yaml
+hss_change_streams_compose: dl_framework/compose/hss-change-streams.yaml
+enb_compose: srsenb.yaml
+containers: [mongo, mysql, pyhss, icscf, scscf, mme, pcscf]
+# Where the downlink mutation is applied. `enb` emulates the paper's compromised-eNB
+# adversary on the GTP-U tunnel of the RAN node; `pcscf` applies it in the IMS core instead.
+mutate_at: enb
+pcscf_container: pcscf
+icscf_container: icscf
+mme_container: mme
+hss_container: hss
+mongo_container: mongo
+mysql_container: mysql
+capture: {tool: dumpcap, iface: any, filter: ''}
+timeouts: {core_ready_s: 120, cx_ready_s: 120, hss_change_stream_wait_s: 30, pcscf_warmup_s: 3, enb_warmup_s: 10, register_wait_s: 240, post_register_s: 10, post_message_s: 15, quiet_s: 3, cancel_location_wait_s: 20}
+smsc_http_url: 'http://${SMSC_IP}:7090'
+# pySim needs its own venv (cmd2 etc.), so the interpreter is given explicitly.
+pysim_shell: ~/pysim/venv/bin/python ~/pysim/pySim-shell.py

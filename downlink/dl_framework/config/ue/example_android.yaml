@@ -1,0 +1,7 @@
+name: example_android
+vendor: android
+platform: android
+adb_serial: ''
+reset_default: airplane
+log_markers: []
+notes: Example device configuration

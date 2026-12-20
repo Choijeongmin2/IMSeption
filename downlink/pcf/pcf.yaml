@@ -1,0 +1,35 @@
+db_uri: mongodb://MONGO_IP/open5gs
+
+logger:
+    file:
+      path: /open5gs/install/var/log/open5gs/pcf.log
+
+sbi:
+    server:
+      no_tls: true
+    client:
+      no_tls: true
+
+global:
+  max:
+    ue: MAX_NUM_UE
+
+pcf:
+    sbi:
+      server:
+        - address: PCF_IP
+          port: 7777
+      client:
+        nrf:
+          - uri: http://NRF_IP:7777
+        scp:
+          - uri: http://SCP_IP:7777
+    metrics:
+      server:
+        - address: PCF_IP
+          port: 9091
+    # The P-CSCF asks for the VoNR voice flow by "qosReference": "qosVoNR" (pcscf/route/*.cfg);
+    # without a matching profile the N5 policy authorization fails with 403 and REGISTER gets 412.
+    qos_profiles:
+      - reference: qosVoNR
+        qos_index: 1

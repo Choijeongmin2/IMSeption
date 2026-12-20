@@ -1,0 +1,110 @@
+suite: minimum
+cases:
+- id: no_ipsec_register
+  headers:
+  - remove:
+      hf: Security-Server
+- id: ipsec_aes_md5
+  headers:
+  - param: {hf: Security-Server, name: ealg, value: aes-cbc}
+  - param: {hf: Security-Server, name: alg, value: hmac-md5-96}
+- id: ipsec_aes_sha1
+  headers:
+  - param: {hf: Security-Server, name: ealg, value: aes-cbc}
+  - param: {hf: Security-Server, name: alg, value: hmac-sha-1-96}
+- id: ipsec_null_md5
+  headers:
+  - param: {hf: Security-Server, name: ealg, value: 'null'}
+  - param: {hf: Security-Server, name: alg, value: hmac-md5-96}
+- id: ipsec_null_sha1
+  headers:
+  - param: {hf: Security-Server, name: ealg, value: 'null'}
+  - param: {hf: Security-Server, name: alg, value: hmac-sha-1-96}
+- id: ipsec_3des_md5
+  headers:
+  - param: {hf: Security-Server, name: ealg, value: des-ede3-cbc}
+  - param: {hf: Security-Server, name: alg, value: hmac-md5-96}
+- id: ipsec_3des_sha1
+  headers:
+  - param: {hf: Security-Server, name: ealg, value: des-ede3-cbc}
+  - param: {hf: Security-Server, name: alg, value: hmac-sha-1-96}
+- id: invalid_ealg_alg
+  headers:
+  - param:
+      hf: Security-Server
+      name: ealg
+      value: invalid-ealg
+  - param:
+      hf: Security-Server
+      name: alg
+      value: invalid-alg
+- id: resp_406
+  headers:
+  - status:
+      code: 406
+      reason: Not Acceptable
+- id: resp_420
+  headers:
+  - status:
+      code: 420
+      reason: Bad Extension
+  - add:
+      hf: Unsupported
+      value: sec-agree
+- id: digest_akav2_md5
+  headers:
+  - param:
+      hf: WWW-Authenticate
+      name: algorithm
+      value: AKAv2-MD5
+- id: digest_akav2_sha256
+  headers:
+  - param:
+      hf: WWW-Authenticate
+      name: algorithm
+      value: AKAv2-SHA-256
+- id: digest_md5
+  headers:
+  - param:
+      hf: WWW-Authenticate
+      name: algorithm
+      value: MD5
+- id: digest_md5_sess
+  headers:
+  - param:
+      hf: WWW-Authenticate
+      name: algorithm
+      value: MD5-sess
+- id: nonce_md5
+  headers:
+  - param:
+      hf: WWW-Authenticate
+      name: algorithm
+      value: MD5
+  - param:
+      hf: WWW-Authenticate
+      name: nonce
+      value: random
+- id: nonce_md5_sess
+  headers:
+  - param:
+      hf: WWW-Authenticate
+      name: algorithm
+      value: MD5-sess
+  - param:
+      hf: WWW-Authenticate
+      name: nonce
+      value: random
+- id: 200_before_401
+  flow:
+  - skip_challenge_reply_200
+- id: resp_421
+  headers:
+  - status:
+      code: 421
+      reason: Extension Required
+- id: resp_494
+  headers:
+  - status:
+      code: 494
+      reason: Security Agreement Required

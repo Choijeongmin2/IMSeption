@@ -1,0 +1,13 @@
+# Defaults for `python3 -m sipue run` and run_cases.sh. A command-line flag always wins, and a case file always
+# decides what the case itself does (vars, ops, transport). A relative path is read from the repository;
+# `~` is /root here, because the runner is always sudo.
+# Every setting is listed in docs/usage.md.
+
+out: /var/tmp/sipue/results               # evidence root: root-owned, not a symlink, outside the repository
+run_dir: /var/tmp/sipue                   # what ue_start.sh writes there: srsue.out, srsue.in, ue.log
+netns: ue1                                # UE network namespace (run_cases.sh)
+gap: 1                                    # seconds between cases (run_cases.sh)
+pcscf: one                                # one: the P-CSCF each case names. all: every P-CSCF this attach handed out
+profile: example                          # carrier templates under profiles/ that the cases are rendered with
+# vars: /root/sipue-vars.yaml             # case vars kept outside the repository, e.g. UV3's second subscriber
+# aka: build/sipue/ims_aka                # only if ims_aka is not where README step 3 builds it

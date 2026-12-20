@@ -1,0 +1,12 @@
+id: UW1-sweep
+pcscf: first
+# The grid stays outside the repository, one run per cell (each is a real REGISTER):
+#   printf 'w_alg: null\nw_ealg: "null"\nw_q: "1"\n' > /tmp/w.yaml
+#   sudo sipue/run_cases.sh --vars /tmp/w.yaml UW1-sweep
+# shortcut: the profile's own mechanism is always kept behind the offered one, so this measures what the network
+# prefers, not what it would accept alone; drop the trailing ", " from the value to ask the second question.
+vars: {w_alg: null, w_ealg: null, w_q: null}
+first:
+  ops:
+    - {op: regex, pattern: '^(Security-Client: )',
+       value: '\g<1>ipsec-3gpp;prot=esp;mod=trans;spi-c=${spi_c};spi-s=${spi_s};port-c=${port_c};port-s=${port_s};q=${w_q};alg=${w_alg};ealg=${w_ealg}, '}

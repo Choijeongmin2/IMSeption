@@ -1,0 +1,4 @@
+id: 00_deregister
+pcscf: first
+vars: {expires: 0}
+# a network may answer the unprotected Expires 0 REGISTER with 200 OK and no challenge; the facts record it.

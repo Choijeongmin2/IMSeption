@@ -1,0 +1,5 @@
+id: U1-auth-akav2
+pcscf: first
+stop_after: first
+first:
+  ops: [{op: param, header: Authorization, name: algorithm, value: "AKAv2-SHA-256"}]

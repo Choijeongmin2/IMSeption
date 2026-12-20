@@ -1,0 +1,5 @@
+id: U1-auth-md5
+pcscf: first
+stop_after: first
+first:
+  ops: [{op: param, header: Authorization, name: algorithm, value: "MD5"}]

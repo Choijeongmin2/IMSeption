@@ -1,0 +1,5 @@
+id: U1-alg-null
+pcscf: first
+stop_after: first
+first:
+  ops: [{op: param, header: Security-Client, name: alg, value: "null"}]

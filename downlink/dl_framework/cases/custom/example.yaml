@@ -1,0 +1,10 @@
+id: custom_unsupported_algorithm
+description: Replace the advertised Security-Server encryption algorithm text.
+target: 401
+when:
+  attempt: 1
+headers:
+  - param:
+      hf: Security-Server
+      name: ealg
+      value: unsupported-algorithm

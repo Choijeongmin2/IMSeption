@@ -1,0 +1,4 @@
+id: U2-no-sv
+pcscf: first
+second:
+  ops: [{op: del, header: Security-Verify}]

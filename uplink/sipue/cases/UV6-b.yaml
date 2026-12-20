@@ -1,0 +1,4 @@
+id: UV6-b
+pcscf: first
+second:
+  ops: [{op: param, header: Security-Verify, name: ealg, value: "null"}]

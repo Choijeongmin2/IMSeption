@@ -1,0 +1,10 @@
+__pycache__/
+build/
+
+# Never publish a real subscriber. Carrier profiles and the traces behind them hold IMSI, IMPI, MSISDN, IMEI and
+# the ESP keys that decrypt the registration; the docs quote them throughout. Both stay outside this repository.
+sipue/profiles/
+docs/
+*.pcap
+*.pcapng
+

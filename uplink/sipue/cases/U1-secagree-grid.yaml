@@ -1,0 +1,15 @@
+id: U1-secagree-grid
+pcscf: first
+stop_after: first
+# Require and Proxy-Require go through generic SIP option-tag handling, Supported through the 494 path and
+# Security-Client through the IMS logic, so the four are different code paths and the grid is not redundant.
+# B0 is 0000, U1-no-sc 1000, U1-no-secagree 0110, UV2 1111. One run per cell, each a real REGISTER:
+#   printf 'drop_sc: 0\ndrop_req: 1\ndrop_preq: 0\ndrop_sup: 0\n' > /tmp/g.yaml
+#   sudo sipue/run_cases.sh --vars /tmp/g.yaml U1-secagree-grid
+vars: {drop_sc: null, drop_req: null, drop_preq: null, drop_sup: null}
+first:
+  ops:
+    - {op: del, header: Security-Client, when: drop_sc}
+    - {op: del, header: Require, when: drop_req}
+    - {op: del, header: Proxy-Require, when: drop_preq}
+    - {op: set, header: Supported, value: "path", when: drop_sup}   # drops the tag, keeps the header

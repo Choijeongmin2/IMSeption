@@ -1,0 +1,7 @@
+id: U1-spi
+pcscf: first
+stop_after: first
+first:
+  ops:
+    - {op: param, header: Security-Client, name: spi-c, value: "0"}
+    - {op: param, header: Security-Client, name: spi-s, value: "0"}

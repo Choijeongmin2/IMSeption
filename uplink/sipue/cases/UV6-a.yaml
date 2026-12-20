@@ -1,0 +1,4 @@
+id: UV6-a
+pcscf: first
+second:
+  ops: [{op: param, header: Security-Client, name: ealg, value: "null"}]

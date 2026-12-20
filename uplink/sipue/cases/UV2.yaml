@@ -1,0 +1,17 @@
+id: UV2
+pcscf: first
+first:
+  ops:
+    - {op: del, header: Security-Client}
+    - {op: del, header: Require}
+    - {op: del, header: Proxy-Require}
+    - {op: set, header: Supported, value: "path"}
+second:
+  ops:
+    - {op: del, header: Security-Client}
+    - {op: del, header: Security-Verify}
+    - {op: del, header: Require}
+    - {op: del, header: Proxy-Require}
+    - {op: set, header: Supported, value: "path"}
+    - {op: regex, pattern: ':${port_s}([;>])', value: ':${ue_port}\1'}   # Via and Contact back to the default port
+  transport: {src: default, dst: default, esp: false}

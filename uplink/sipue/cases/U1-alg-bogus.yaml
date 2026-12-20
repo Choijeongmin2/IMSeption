@@ -1,0 +1,7 @@
+id: U1-alg-bogus
+pcscf: first
+stop_after: first
+first:
+  ops:
+    - {op: param, header: Security-Client, name: alg, value: "invalid_alg"}
+    - {op: param, header: Security-Client, name: ealg, value: "invalid_ealg"}

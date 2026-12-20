@@ -1,0 +1,11 @@
+id: custom1_ealg_caesar
+description: Offer an unknown encryption algorithm (ealg=caesar) in the 401 Security-Server.
+target: 401
+when:
+  attempt: 1
+headers:
+  - param:
+      hf: Security-Server
+      name: ealg
+      value: caesar
+reset: airplane
